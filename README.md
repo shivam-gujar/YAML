@@ -1,9 +1,4 @@
-# YAML Essentials (No Fluff)
-
-This repo is **not** about padding GitHub with syntax dumps.
-It exists to document **how YAML actually behaves**, the common traps, and how to write YAML that won’t break tools like Kubernetes, CI/CD, or config loaders.
-
-If you want real value: read this once, then use YAML inside real projects.
+# YAML Essentials 
 
 ---
 
