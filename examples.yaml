@@ -1,0 +1,94 @@
+# examples.yaml
+# Beginner‑friendly YAML examples
+# This file focuses on behavior, not fancy tricks
+
+# -----------------------------
+# Scalars (basic values)
+# -----------------------------
+string_value: hello
+quoted_string: "hello world"
+int_value: 245000
+int_with_underscore: 245_000   # parsed as 245000
+another_int: 123_45            # parsed as 12345
+float_value: 3.14
+boolean_true: true
+boolean_false: false
+null_value: null
+
+# -----------------------------
+# Lists (arrays)
+# -----------------------------
+ports:
+  - 80
+  - 443
+  - 8080
+
+# Inline list (valid, but not recommended for large configs)
+inline_ports: [80, 443]
+
+# -----------------------------
+# Nested lists
+# -----------------------------
+matrix:
+  - - 1
+    - 2
+  - - 3
+    - 4
+
+# Parsed as: [[1, 2], [3, 4]]
+
+# -----------------------------
+# Maps (key–value pairs)
+# -----------------------------
+database:
+  host: localhost
+  port: 5432
+  enabled: true
+
+# Inline map (valid, usually avoided)
+inline_database: { host: localhost, port: 5432 }
+
+# -----------------------------
+# List of maps (very common in real projects)
+# -----------------------------
+services:
+  - name: web
+    ports:
+      - 80
+      - 443
+  - name: db
+    ports:
+      - 5432
+
+# -----------------------------
+# Anchors & aliases (reuse values)
+# -----------------------------
+defaults: &defaults
+  retries: 3
+  timeout: 30
+
+service_a:
+  <<: *defaults
+  name: service-a
+
+service_b:
+  <<: *defaults
+  name: service-b
+
+# -----------------------------
+# Common mistakes (examples)
+# -----------------------------
+
+# ❌ This is a STRING, not a list
+wrong_ports: "80,443"
+
+# ❌ Commas are not allowed in numbers
+# wrong_number: 245,000
+
+# ❌ Tabs break YAML (always use spaces)
+# \t- 1
+
+# -----------------------------
+# End of examples
+# -----------------------------
+
